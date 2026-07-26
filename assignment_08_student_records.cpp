@@ -83,3 +83,125 @@
 #include <iomanip>
 using namespace std;
 
+struct Student{
+    string name;
+    int id;
+    vector<double> scores;
+};
+
+void addStudent(vector<Student>& students);
+void displayAllStudents(const vector<Student>& students);
+void calculateAverageForStudent(const vector<Student>& students);
+double getAverageScore(const vector<double>& scores);
+
+int main(){
+    vector<Student> students;
+    int choice=0;
+
+    cout<<fixed<<setprecision(2);
+
+    while (choice !=4){
+        cout<<"Student Record System Menu";
+        cout<<"1. Add student\n";
+        cout<<"2. Display all students\n";
+        cout<<"3. Calculate average score\n";
+        cout<<"4. Quit\n";
+        cout<<"Enter your choice(1-4): ";
+        cin>> choice;
+
+        if (choice==1){
+            addStudent(students);
+        }else if (choice==2){
+            displayAllStudents(students);
+        }else if (choice==3){
+            calculateAverageForStudent(students);
+        }else if (choice==4){
+            cout <<"\nGoodbye!"<<endl;
+        }else{
+            cout<<"\nError: Invalid choice. Please enter a number between 1 and 4."<<endl;
+        }
+        }
+        return 0;
+        }
+
+        double getAverageScore(const vector<double>& scores){
+            if(scores.empty()) return 0.0;
+
+            double sum=0.0;
+            for (double score:scores){
+                sum+=score;
+            }
+            return sum/scores.size();
+        }
+        void addStudent(vector<Student>& students){
+            Student newStudent;
+
+            cout<<"\nStudent name: ";
+            cin>>ws;
+            getline(cin,newStudent.name);
+
+            cout << "Student ID: ";
+            cin>> newStudent.id;
+
+            int numScores;
+            cout<<"How many scores? ";
+            cin>> numScores;
+
+            for (int i=0;i<numScores;i++){
+                double score;
+                cout<<"Enter score"<<(i+1)<<" :";
+                cin>>score;
+                newStudent.scores.push_back(score);
+            }
+            students.push_back(newStudent);
+            cout<<"Student\""<<newStudent.name<<"\"added successfully."<<endl;
+        }
+        void displayAllStudents(const vector<Student>& students){
+            if (students.empty()){
+                cout<<"\nNo student records available."<<endl;
+                return;
+            }
+
+            cout<<left<<setw(20)<<"Name"
+            <<setw(12)<<"ID"
+            <<setw(20)<<"Scores"
+            <<setw(10)<<"Average"<<endl;
+
+            for(const auto& student : students){
+                string scoreList="";
+                for(size_t i=0; i<student.scores.size();i++){
+                    scoreList+= to_string(static_cast<int>(student.scores[i]));
+                    if(i<student.scores.size()-1) scoreList +=",";
+                }
+                double avg = getAverageScore(student.scores);
+
+                cout<<left<<setw(20)<<student.name
+                <<setw(12)<< student.id
+                <<setw(20)<<scoreList
+                <<setw(10)<<avg<<endl;
+            }
+        }
+            void calculateAverageForStudent(const vector<Student>& students){
+                if(students.empty()){
+                    cout<<"\nNo student records available."<<endl;
+                    return;
+                }
+                int searchId;
+                cout<<"\nEnter student ID: ";
+                cin>> searchId;
+
+                bool found=false;
+                for(const auto& student : students) {
+                    if (student.id == searchId){
+                        double avg= getAverageScore(student.scores);
+                        cout<< student.name<<"'s average score: "<<avg<<endl;
+                        found=true;
+                        break;
+                    }
+                }
+            if(!found){
+                cout<<"Error: Student ID "<<searchId<<" not found."<<endl;
+            }
+            }
+
+        

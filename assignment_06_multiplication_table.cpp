@@ -55,5 +55,60 @@
 // =============================================================================
 
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
+void printSingleTable(int num);
+void printTablesUpToN(int n);
+
+int main(){
+    int choice;
+    cout<< "Multiplication Table Generator\n";
+    cout<<"1. Print a Single Table\n";
+    cout<<"2.Print Tables from  1 to N\n";
+    cout<<"Choose an option (1-2): ";
+    cin>> choice;
+
+    if (choice==1){
+        int num;
+        cout<<"\nEnter a number: ";
+        cin>> num;
+
+        if (num<=0){
+            cout<<"Error: Please enter a positive integer."<<endl;
+        }else{
+            printSingleTable(num);
+        }
+     }
+    else if (choice==2){
+        int n;
+        cout<<"\nEnter N (tables 1 to N): ";
+        cin>>n;
+
+        if (n<=0){
+            cout<<"Error N must be a positive integer."<<endl;
+        }else{
+            printTablesUpToN(n);
+        }
+        }
+    else{
+        cout<<"\nError: Invalid choice. Please select 1 or 2."<<endl;
+    }
+    return 0;
+}
+
+void printSingleTable(int num){
+    cout<<"\nMultiplication Table for "<<num<<":\n";
+    for (int i=1;i<=12;i++){
+        cout<<setw(2)<<num<<" x "<<setw(2)<<i<<"="<<setw(3)<<(num*i)<<endl;
+    } 
+    }
+
+void printTablesUpToN(int n){
+    for (int i=1;i<=n;i++){
+        printSingleTable(i);
+        if (i<n){
+            cout<<"----------------"<<endl;
+        }
+    }
+}

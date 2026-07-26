@@ -51,3 +51,82 @@
 #include <iostream>
 using namespace std;
 
+void printFibonacciTerms(int n);
+void checkFibonacciNumber(int num);
+
+int main(){
+    int choice;
+    cout<<"Fibonacci Sequence Generator\n";
+    cout<<"1. Print the first N terms\n";
+    cout<<"2. Check if a number is in the sequence\n";
+    cout<<"Choose an option (1-2): ";
+    cin>> choice;
+
+    if(choice==1){
+        int n;
+        cout<<"\nHow many terms? ";
+        cin>>n;
+        printFibonacciTerms(n);
+    } 
+    else if(choice==2){
+        int num;
+        cout<<"\nEnter a number to check: ";
+        cin>>num;
+        checkFibonacciNumber(num);
+    }
+    else{
+        cout<<"\nError: Invalid choice. Please select 1 or 2."<<endl;
+    }
+    return 0;
+}
+
+void printFibonacciTerms(int n){
+    if (n<=0){
+        cout<<" Error: Number of terms must be a positive innteger.";
+        return;
+    }
+    long long first=0, second=1;
+
+    cout <<"Fibonacci sequence: ";
+
+    for(int i=1; i <=n; i++){
+        if (i==1){
+            cout<< first<<" ";
+            continue;
+        }
+        if (i==2){
+            cout<<second<<" ";
+            continue;
+
+        }
+        long long next= first + second;
+        cout<<next<< " ";
+
+        first=second;
+        second=next;
+    }
+    cout<<endl;
+}
+void checkFibonacciNumber(int num){
+    if (num<0){
+        cout<<num<<" is NOT a Fibonacci number."<<endl;
+        return;
+    }
+    long long first=0, second=1;
+
+    if(num==0||num==1){
+        cout<<num<<" is a Fibonacci number."<<endl;
+        return;
+    }
+    long long next= first+ second;
+    while(next<num){
+        first=second;
+        second=next;
+        next= first + second;
+    }
+    if(next==num){
+        cout<<num<<" is a Fibonacci number."<<endl;
+    }else {
+        cout<<num<<" is not a Fibonacci number."<<endl;
+    }
+    }
