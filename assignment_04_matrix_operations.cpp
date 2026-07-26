@@ -65,3 +65,128 @@
 #include <string>
 using namespace std;
 
+const int MAX = 10;
+
+void readMatrix(int mat[MAX][MAX], int rows, int cols, string name);
+void printMatrix(int mat[MAX][MAX], int rows, int cols);
+void transposeMatrix(int mat[MAX][MAX], int result[MAX][MAX],int rows, int cols);
+void addMatrices(int A[MAX][MAX], int B[MAX][MAX], int result[MAX][MAX], int rows, int cols);
+void multiplyMatrices(int A[MAX][MAX], int B [MAX][MAX],int result[MAX][MAX],int m, int n, int p);
+
+int main(){
+    int choice;
+    cout << "Matrix Operations"<<endl;
+    cout << "1. Transpose a Matrix "<<endl;
+    cout << "2. Add Two Matrices"<<endl;
+    cout << "3. Multiply Two Matrices"<<endl;
+    cout << "Choose an option (1-3): ";
+    cin>> choice;
+
+if (choice==1){
+    int r,c;
+    cout<< "\nEnter number of rows (max 10): ";
+    cin>> r;
+    cout<< "Enter number of columns (max 10): ";
+    cin>> c;
+
+    int mat[MAX][MAX], transposed[MAX][MAX];
+    readMatrix(mat,r,c,"Matrix");
+
+    cout<< "\nOriginal Matrix:"<<endl;
+    printMatrix(mat,r,c);
+
+    transposeMatrix(mat,transposed,r,c);
+
+    cout<<"\nTransposed Matrix: " << endl;
+    printMatrix(transposed,c,r);
+} else if(choice==2){
+    int r,c;
+    cout<< "\nEnter number of rows (max 10): ";
+    cin>>r;
+    cout<< "Enter number of columns (max 10): ";
+    cin>> c;
+
+    int A[MAX][MAX], B[MAX][MAX], sum[MAX][MAX];
+
+    cout<< "\n Matrix A "<<endl;
+    readMatrix(A,r,c,"A");
+
+    cout<< "\n Matrix B "<<endl;
+    readMatrix(B,r,c,"B");
+
+    addMatrices(A,B,sum,r,c);
+
+    cout<< "\nResult (A+B): "<<endl;
+    printMatrix(sum,r,c);
+}
+else if(choice==3){
+    int m,n,p;
+    cout<< "\nEnter rows for Matrix A (M): ";
+    cin>> m;
+    cout<< "Enter cols for Matrix A/ rows for Matrix B (N): ";
+    cin>> n;
+    cout<<"Enter cols for Matrix B (P): ";
+    cin>>p;
+
+    int A [MAX][MAX], B[MAX][MAX], product[MAX][MAX];
+
+    cout<< "\n Matrix A ("<<m<<"x"<<n<<")"<<endl;
+    readMatrix(A,m,n,"A");
+
+     cout<< "\n Matrix B ("<<n<<"x"<<p<<")"<<endl;
+    readMatrix(B,n,p,"B");
+
+    multiplyMatrices(A,B,product,m,n,p);
+
+    cout<< "\nResult (A x B):"<< endl;
+    printMatrix(product,m,p);
+}else {
+    cout<<"Invalid choice."<<endl;
+}
+return 0;
+}
+
+void readMatrix(int mat[MAX][MAX], int rows, int cols, string name){
+    for (int i=0; i<rows;i++){
+        for(int j=0;j<cols;j++){
+            cout<<"Enter element ["<<i<<"]["<<j<<"]: ";
+            cin>>mat[i][j];
+        }
+    }
+}
+
+void printMatrix(int mat[MAX][MAX], int rows, int cols){
+    for (int i=0;i<rows;i++){
+        for(int j=0; j<cols; j++){
+            cout <<setw(6)<<mat[i][j];
+        }
+        cout<<endl;
+    }
+}
+
+void transposeMatrix(int mat[MAX][MAX], int result[MAX][MAX], int rows, int cols){
+    for (int i=0;i<rows;i++){
+        for(int j=0; j<cols;j++){
+            result[j][i]=mat[i][j];
+        }
+    }
+}
+
+void addMatrices(int A[MAX][MAX],int B [MAX][MAX], int result[MAX][MAX], int rows, int cols){
+    for (int i=0;i<rows;i++){
+        for (int j=0;j<cols;j++){
+        result[i][j]=A[i][j]+B[i][j];
+        }
+    }
+}
+
+void multiplyMatrices(int A[MAX][MAX], int B[MAX][MAX], int result[MAX][MAX], int m, int n, int p){
+    for (int i=0;i<m;i++){
+        for(int j=0;j<p;j++){
+                result[i][j]=0;
+            for (int k=0;k<n;k++){
+                result[i][j]+=A[i][k]*B[k][j];
+            }
+        }
+    }
+}
