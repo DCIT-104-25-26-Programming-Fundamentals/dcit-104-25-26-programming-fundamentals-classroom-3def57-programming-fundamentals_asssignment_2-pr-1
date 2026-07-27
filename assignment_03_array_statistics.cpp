@@ -42,3 +42,64 @@
 #include <iostream>
 using namespace std;
 
+// Function to calculate sum
+double getSum(const double arr[], int size) {
+    double sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += arr[i];
+    }
+    return sum;
+}
+
+// Function to calculate average
+double getAverage(const double arr[], int size) {
+    return getSum(arr, size) / size;
+}
+
+// Function to find maximum
+double getMax(const double arr[], int size) {
+    double maxVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] > maxVal) {
+            maxVal = arr[i];
+        }
+    }
+    return maxVal;
+}
+
+// Function to find minimum
+double getMin(const double arr[], int size) {
+    double minVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minVal) {
+            minVal = arr[i];
+        }
+    }
+    return minVal;
+}
+
+int main() {
+    int n;
+    cout << "How many numbers? ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Error: Number of elements must be a positive integer." << endl;
+        return 1;
+    }
+
+    double numbers[100]; // Assuming maximum 100 elements
+
+    for (int i = 0; i < n; i++) {
+        cout << "Enter number " << (i + 1) << ": ";
+        cin >> numbers[i];
+    }
+
+    cout << "\nResults:" << endl;
+    cout << "Sum:     " << getSum(numbers, n) << endl;
+    cout << "Average: " << getAverage(numbers, n) << endl;
+    cout << "Maximum: " << getMax(numbers, n) << endl;
+    cout << "Minimum: " << getMin(numbers, n) << endl;
+
+    return 0;
+}
