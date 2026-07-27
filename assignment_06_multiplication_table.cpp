@@ -57,3 +57,58 @@
 #include <iostream>
 using namespace std;
 
+// PART A: Function to print a single multiplication table up to 12
+void printSingleTable(int num) {
+    if (num <= 0) {
+        cout << "Error: Number must be a positive integer." << endl;
+        return;
+    }
+
+    cout << "\nMultiplication Table for " << num << ":" << endl;
+    for (int i = 1; i <= 12; i++) {
+        cout << num << "  x  " << i << "  =  " << (num * i) << endl;
+    }
+}
+
+// PART B: Function to print multiplication tables from 1 to N
+void printTablesUpToN(int n) {
+    if (n <= 0) {
+        cout << "Error: N must be a positive integer." << endl;
+        return;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        printSingleTable(i);
+        if (i < n) {
+            cout << "---------------------------" << endl;
+        }
+    }
+}
+
+int main() {
+    int singleNum;
+    cout << "--- PART A ---" << endl;
+    cout << "Enter a number for single table: ";
+    cin >> singleNum;
+
+    if (singleNum <= 0) {
+        cout << "Error: Invalid input. Number must be positive." << endl;
+        return 1;
+    }
+
+    printSingleTable(singleNum);
+
+    int n;
+    cout << "\n--- PART B ---" << endl;
+    cout << "Enter N to print tables from 1 to N: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Error: Invalid input. N must be positive." << endl;
+        return 1;
+    }
+
+    printTablesUpToN(n);
+
+    return 0;
+}

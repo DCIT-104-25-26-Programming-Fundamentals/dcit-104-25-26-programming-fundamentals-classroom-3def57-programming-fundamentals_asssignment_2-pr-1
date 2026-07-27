@@ -65,3 +65,105 @@
 #include <string>
 using namespace std;
 
+const int MAX_SIZE = 10;
+
+// Function to print a matrix in a neat grid format
+void printMatrix(const int matrix[MAX_SIZE][MAX_SIZE], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << setw(5) << matrix[i][j];
+        }
+        cout << endl;
+    }
+}
+
+// Function to input elements for a matrix
+void inputMatrix(int matrix[MAX_SIZE][MAX_SIZE], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << "  Enter element [" << i << "][" << j << "]: ";
+            cin >> matrix[i][j];
+        }
+    }
+}
+
+// PART A: Transpose a matrix
+void transposeMatrix(const int src[MAX_SIZE][MAX_SIZE], int result[MAX_SIZE][MAX_SIZE], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result[j][i] = src[i][j];
+        }
+    }
+}
+
+// PART B: Add two matrices
+void addMatrices(const int A[MAX_SIZE][MAX_SIZE], const int B[MAX_SIZE][MAX_SIZE], int result[MAX_SIZE][MAX_SIZE], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result[i][j] = A[i][j] + B[i][j];
+        }
+    }
+}
+
+// PART C: Multiply two matrices
+void multiplyMatrices(const int A[MAX_SIZE][MAX_SIZE], const int B[MAX_SIZE][MAX_SIZE], int result[MAX_SIZE][MAX_SIZE], int rowsA, int colsA, int colsB) {
+    for (int i = 0; i < rowsA; i++) {
+        for (int j = 0; j < colsB; j++) {
+            result[i][j] = 0;
+            for (int k = 0; k < colsA; k++) {
+                result[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+}
+
+int main() {
+    int rows, cols;
+
+    // PART A: Transpose
+    cout << "--- PART A: Transpose Matrix ---" << endl;
+    cout << "Enter number of rows: ";
+    cin >> rows;
+    cout << "Enter number of columns: ";
+    cin >> cols;
+
+    int matA[MAX_SIZE][MAX_SIZE];
+    int result[MAX_SIZE][MAX_SIZE];
+
+    inputMatrix(matA, rows, cols);
+
+    cout << "\nOriginal Matrix:" << endl;
+    printMatrix(matA, rows, cols);
+
+    transposeMatrix(matA, result, rows, cols);
+    cout << "\nTransposed Matrix:" << endl;
+    printMatrix(result, cols, rows);
+
+    // PART B: Addition
+    cout << "\n--- PART B: Add Two Matrices ---" << endl;
+    int matB[MAX_SIZE][MAX_SIZE];
+    cout << "Entering second matrix (same dimensions " << rows << "x" << cols << "):" << endl;
+    inputMatrix(matB, rows, cols);
+
+    addMatrices(matA, matB, result, rows, cols);
+    cout << "\nSum of Matrices:" << endl;
+    printMatrix(result, rows, cols);
+
+    // PART C: Multiplication
+    cout << "\n--- PART C: Multiply Two Matrices ---" << endl;
+    int rowsB, colsB;
+    cout << "For Multiplication A x B, rows of B must equal cols of A (" << cols << ")." << endl;
+    rowsB = cols; // Must match cols of A
+    cout << "Enter number of columns for Matrix B: ";
+    cin >> colsB;
+
+    int matC[MAX_SIZE][MAX_SIZE];
+    cout << "Entering Matrix B (" << rowsB << "x" << colsB << "):" << endl;
+    inputMatrix(matC, rowsB, colsB);
+
+    multiplyMatrices(matA, matC, result, rows, cols, colsB);
+    cout << "\nProduct Matrix (A x B):" << endl;
+    printMatrix(result, rows, colsB);
+
+    return 0;
+}
