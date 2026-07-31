@@ -34,11 +34,74 @@
 //   print an error message and stop.
 //
 
-//
-// =============================================================================
-// YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
-// =============================================================================
-
 #include <iostream>
 using namespace std;
+
+int calculateSum(const int arr[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += arr[i];
+    }
+    return sum;
+}
+
+double calculateAverage(const int arr[], int n) {
+    if (n <= 0) {
+        return 0;
+    }
+
+    double sum = 0;
+    for (int i = 0; i < n; ++i) {
+        sum += arr[i];
+    }
+    return sum / n;
+}
+
+int calculateMaximum(const int arr[], int n) {
+    int maxValue = arr[0];
+    for (int i = 1; i < n; ++i) {
+        if (arr[i] > maxValue) {
+            maxValue = arr[i];
+        }
+    }
+    return maxValue;
+}
+
+int calculateMinimum(const int arr[], int n) {
+    int minValue = arr[0];
+    for (int i = 1; i < n; ++i) {
+        if (arr[i] < minValue) {
+            minValue = arr[i];
+        }
+    }
+    return minValue;
+}
+
+int main() {
+    int n;
+
+    cout << "How many numbers? ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Error: N must be positive." << endl;
+        return 0;
+    }
+
+    int* numbers = new int[n];
+
+    for (int i = 0; i < n; ++i) {
+        cout << "Enter number " << (i + 1) << ": ";
+        cin >> numbers[i];
+    }
+
+    cout << endl << "Results:" << endl;
+    cout << "Sum:     " << calculateSum(numbers, n) << endl;
+    cout << "Average: " << calculateAverage(numbers, n) << endl;
+    cout << "Maximum: " << calculateMaximum(numbers, n) << endl;
+    cout << "Minimum: " << calculateMinimum(numbers, n) << endl;
+
+    delete[] numbers;
+    return 0;
+}
 
