@@ -65,3 +65,97 @@
 #include <string>
 using namespace std;
 
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+void readMatrix(int matrix[10][10], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << "Enter element [" << i << "][" << j << "]: ";
+            cin >> matrix[i][j];
+        }
+    }
+}
+
+void printMatrix(int matrix[10][10], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << setw(5) << matrix[i][j];
+        }
+        cout << endl;
+    }
+}
+
+void transpose(int matrix[10][10], int result[10][10], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result[j][i] = matrix[i][j];
+        }
+    }
+}
+
+void addMatrices(int a[10][10], int b[10][10], int result[10][10], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result[i][j] = a[i][j] + b[i][j];
+        }
+    }
+}
+
+void multiplyMatrices(int a[10][10], int b[10][10], int result[10][10], int rowsA, int colsA, int colsB) {
+    for (int i = 0; i < rowsA; i++) {
+        for (int j = 0; j < colsB; j++) {
+            int total = 0;
+            for (int k = 0; k < colsA; k++) {
+                total += a[i][k] * b[k][j];
+            }
+            result[i][j] = total;
+        }
+    }
+}
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows: ";
+    cin >> rows;
+    cout << "Enter number of columns: ";
+    cin >> cols;
+
+    int matrixA[10][10];
+    cout << "\n-- Matrix A --" << endl;
+    readMatrix(matrixA, rows, cols);
+
+    cout << "\nOriginal Matrix:" << endl;
+    printMatrix(matrixA, rows, cols);
+
+    int transposed[10][10];
+    transpose(matrixA, transposed, rows, cols);
+    cout << "\nTransposed Matrix:" << endl;
+    printMatrix(transposed, cols, rows);
+
+    int matrixB[10][10];
+    cout << "\n-- Matrix B (same size as A, for addition) --" << endl;
+    readMatrix(matrixB, rows, cols);
+
+    int sum[10][10];
+    addMatrices(matrixA, matrixB, sum, rows, cols);
+    cout << "\nSum (A + B):" << endl;
+    printMatrix(sum, rows, cols);
+
+    int colsC;
+    cout << "\n-- Matrix C (for multiplication, rows = columns of A) --" << endl;
+    cout << "Enter number of columns for Matrix C: ";
+    cin >> colsC;
+
+    int matrixC[10][10];
+    readMatrix(matrixC, cols, colsC);
+
+    int product[10][10];
+    multiplyMatrices(matrixA, matrixC, product, rows, cols, colsC);
+    cout << "\nProduct (A x C):" << endl;
+    printMatrix(product, rows, colsC);
+
+    return 0;
+}

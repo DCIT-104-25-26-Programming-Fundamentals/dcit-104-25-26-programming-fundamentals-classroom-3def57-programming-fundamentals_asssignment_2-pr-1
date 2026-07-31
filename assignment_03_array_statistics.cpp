@@ -42,3 +42,62 @@
 #include <iostream>
 using namespace std;
 
+#include <iostream>
+using namespace std;
+
+int getSum(int numbers[], int n) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        total += numbers[i];
+    }
+    return total;
+}
+
+double getAverage(int numbers[], int n) {
+    return (double)getSum(numbers, n) / n;
+}
+
+int getMax(int numbers[], int n) {
+    int largest = numbers[0];
+    for (int i = 0; i < n; i++) {
+        if (numbers[i] > largest) {
+            largest = numbers[i];
+        }
+    }
+    return largest;
+}
+
+int getMin(int numbers[], int n) {
+    int smallest = numbers[0];
+    for (int i = 0; i < n; i++) {
+        if (numbers[i] < smallest) {
+            smallest = numbers[i];
+        }
+    }
+    return smallest;
+}
+
+int main() {
+    int n;
+    cout << "How many numbers? ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Error: N must be a positive integer." << endl;
+        return 0;
+    }
+
+    int numbers[100];
+    for (int i = 0; i < n; i++) {
+        cout << "Enter number " << (i + 1) << ": ";
+        cin >> numbers[i];
+    }
+
+    cout << "\nResults:" << endl;
+    cout << "Sum:     " << getSum(numbers, n) << endl;
+    cout << "Average: " << getAverage(numbers, n) << endl;
+    cout << "Maximum: " << getMax(numbers, n) << endl;
+    cout << "Minimum: " << getMin(numbers, n) << endl;
+
+    return 0;
+}
