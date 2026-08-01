@@ -42,3 +42,91 @@
 #include <iostream>
 using namespace std;
 
+
+
+int findSum(int numbers[], int size)
+{
+    int total = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        total += numbers[i];
+    }
+
+    return total;
+}
+
+
+double findAverage(int numbers[], int size)
+{
+    int total = findSum(numbers, size);
+
+    return (double)total / size;
+}
+
+
+
+int findMax(int numbers[], int size)
+{
+    int maximum = numbers[0];
+
+    for (int i = 1; i < size; i++)
+    {
+        if (numbers[i] > maximum)
+        {
+            maximum = numbers[i];
+        }
+    }
+
+    return maximum;
+}
+
+
+
+int findMin(int numbers[], int size)
+{
+    int minimum = numbers[0];
+
+    for (int i = 1; i < size; i++)
+    {
+        if (numbers[i] < minimum)
+        {
+            minimum = numbers[i];
+        }
+    }
+
+    return minimum;
+}
+
+
+
+int main()
+{
+    int n;
+
+    cout << "How many numbers? ";
+    cin >> n;
+
+    if (n <= 0)
+    {
+        cout << "Error: Number of values must be positive." << endl;
+        return 0;
+    }
+
+    int numbers[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter number " << i + 1 << ": ";
+        cin >> numbers[i];
+    }
+
+    cout << "\nResults:" << endl;
+
+    cout << "Sum:     " << findSum(numbers, n) << endl;
+    cout << "Average: " << findAverage(numbers, n) << endl;
+    cout << "Maximum: " << findMax(numbers, n) << endl;
+    cout << "Minimum: " << findMin(numbers, n) << endl;
+
+    return 0;
+}

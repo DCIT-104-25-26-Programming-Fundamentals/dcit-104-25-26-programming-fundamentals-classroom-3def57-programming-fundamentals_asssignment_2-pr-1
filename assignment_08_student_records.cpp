@@ -83,3 +83,197 @@
 #include <iomanip>
 using namespace std;
 
+
+
+
+struct Student
+{
+    string name;
+    int id;
+    vector<double> scores;
+};
+
+
+// Function to add a student
+void addStudent(vector<Student>& students)
+{
+    Student student;
+
+    cout << "Student name: ";
+    cin.ignore();
+    getline(cin, student.name);
+
+    cout << "Student ID: ";
+    cin >> student.id;
+
+    int numberOfScores;
+
+    cout << "How many scores? ";
+    cin >> numberOfScores;
+
+
+    for (int i = 0; i < numberOfScores; i++)
+    {
+        double score;
+
+        cout << "Enter score " << i + 1 << ": ";
+        cin >> score;
+
+        student.scores.push_back(score);
+    }
+
+
+    students.push_back(student);
+
+    cout << "Student \"" << student.name 
+         << "\" added successfully." << endl;
+}
+
+
+// Function to calculate average
+double calculateAverage(vector<double> scores)
+{
+    double total = 0;
+
+    for (int i = 0; i < scores.size(); i++)
+    {
+        total += scores[i];
+    }
+
+    return total / scores.size();
+}
+
+
+// Function to display all students
+void displayStudents(vector<Student>& students)
+{
+    if (students.empty())
+    {
+        cout << "No students have been added yet." << endl;
+        return;
+    }
+
+
+    cout << "\n--------------------------------------------------\n";
+    cout << left << setw(15) << "Name"
+         << setw(12) << "ID"
+         << setw(20) << "Scores"
+         << "Average" << endl;
+
+    cout << "--------------------------------------------------\n";
+
+
+    for (int i = 0; i < students.size(); i++)
+    {
+        cout << left << setw(15) 
+             << students[i].name;
+
+        cout << setw(12)
+             << students[i].id;
+
+
+        for (int j = 0; j < students[i].scores.size(); j++)
+        {
+            cout << students[i].scores[j];
+
+            if (j != students[i].scores.size() - 1)
+            {
+                cout << ", ";
+            }
+        }
+
+
+        cout << setw(10);
+
+        cout << fixed << setprecision(2)
+             << calculateAverage(students[i].scores)
+             << endl;
+    }
+
+
+    cout << "--------------------------------------------------\n";
+}
+
+
+// Function to find and display a student's average
+void findStudentAverage(vector<Student>& students)
+{
+    int searchID;
+
+    cout << "Enter student ID: ";
+    cin >> searchID;
+
+
+    for (int i = 0; i < students.size(); i++)
+    {
+        if (students[i].id == searchID)
+        {
+            cout << students[i].name
+                 << "'s average score: ";
+
+            cout << fixed << setprecision(2)
+                 << calculateAverage(students[i].scores)
+                 << endl;
+
+            return;
+        }
+    }
+
+
+    cout << "Error: Student ID not found." << endl;
+}
+
+
+// Main program
+int main()
+{
+    vector<Student> students;
+
+    int choice;
+
+
+    while (true)
+    {
+        cout << "\n================================" << endl;
+        cout << "   STUDENT RECORD SYSTEM MENU" << endl;
+        cout << "================================" << endl;
+        cout << "1. Add student" << endl;
+        cout << "2. Display all students" << endl;
+        cout << "3. Calculate average score" << endl;
+        cout << "4. Quit" << endl;
+
+
+        cout << "Enter your choice (1-4): ";
+        cin >> choice;
+
+
+        if (choice == 1)
+        {
+            addStudent(students);
+        }
+
+        else if (choice == 2)
+        {
+            displayStudents(students);
+        }
+
+        else if (choice == 3)
+        {
+            findStudentAverage(students);
+        }
+
+        else if (choice == 4)
+        {
+            cout << "Goodbye!" << endl;
+            break;
+        }
+
+        else
+        {
+            cout << "Error: Invalid menu choice." << endl;
+        }
+    }
+
+
+    return 0;
+}
