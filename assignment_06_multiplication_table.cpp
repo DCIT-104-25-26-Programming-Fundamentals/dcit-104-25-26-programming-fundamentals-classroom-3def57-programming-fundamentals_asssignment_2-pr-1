@@ -57,3 +57,68 @@
 #include <iostream>
 using namespace std;
 
+
+
+
+void singleTable(int number)
+{
+    cout << "\nMultiplication Table for " << number << ":" << endl;
+
+    for (int i = 1; i <= 12; i++)
+    {
+        cout << number << " x " << i << " = " << number * i << endl;
+    }
+}
+
+
+void multipleTables(int n)
+{
+    for (int table = 1; table <= n; table++)
+    {
+        cout << "\nMultiplication Table for " << table << ":" << endl;
+
+        for (int i = 1; i <= 12; i++)
+        {
+            cout << table << " x " << i 
+                 << " = " << table * i << endl;
+        }
+
+        cout << "---------------------------" << endl;
+    }
+}
+
+
+int main()
+{
+    int number;
+
+    // PART A
+    cout << "Enter a number: ";
+    cin >> number;
+
+    if (number <= 0)
+    {
+        cout << "Error: Number must be positive." << endl;
+        return 0;
+    }
+
+    singleTable(number);
+
+
+    // PART B
+    int n;
+
+    cout << "\nEnter N for tables from 1 to N: ";
+    cin >> n;
+
+    if (n <= 0)
+    {
+        cout << "Error: Number must be positive." << endl;
+        return 0;
+    }
+
+    multipleTables(n);
+
+
+    return 0;
+}
