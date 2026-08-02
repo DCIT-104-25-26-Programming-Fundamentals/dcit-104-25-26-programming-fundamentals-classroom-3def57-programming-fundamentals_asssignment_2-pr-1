@@ -51,3 +51,63 @@
 #include <iostream>
 using namespace std;
 
+
+#include <iostream>
+using namespace std;
+
+void printFibonacci(int n) {
+
+    if (n <= 0) {
+        cout << "Error: Number of terms must be a positive integer." << endl;
+        return;
+    }
+
+    cout << "Fibonacci sequence: ";
+    long long a = 0, b = 1;
+    
+    for (int i = 0; i < n; i++) {
+        cout << a << (i == n - 1 ? "" : " ");
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+    cout << endl;
+}
+
+bool isFibonacci(long long num) {
+    if (num < 0) {
+        return false;
+    }
+
+    long long a = 0, b = 1;
+    
+    while (a < num) {
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+
+    return (a == num);
+}
+
+int main() {
+    int n;
+    cout << "How many terms? ";
+    cin >> n;
+    
+    printFibonacci(n);
+
+    cout << endl;
+
+    long long target;
+    cout << "Enter a number to check: ";
+    cin >> target;
+
+    if (isFibonacci(target)) {
+        cout << target << " is a Fibonacci number." << endl;
+    } else {
+        cout << target << " is NOT a Fibonacci number." << endl;
+    }
+
+    return 0;
+}
