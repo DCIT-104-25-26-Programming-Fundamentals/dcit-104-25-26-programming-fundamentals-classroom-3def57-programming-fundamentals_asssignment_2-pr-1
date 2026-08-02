@@ -65,3 +65,121 @@
 #include <string>
 using namespace std;
 
+void displayMatrix(int matrix[10][10], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << setw(5) << matrix[i][j];
+        }
+        cout << endl;
+    }
+}
+
+void transposeMatrix(int matrix[10][10], int rows, int cols) {
+    cout << "\nTransposed Matrix:" << endl;
+
+    for (int i = 0; i < cols; i++) {
+        for (int j = 0; j < rows; j++) {
+            cout << setw(5) << matrix[j][i];
+        }
+        cout << endl;
+    }
+}
+
+void addMatrices(int A[10][10], int B[10][10], int result[10][10], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result[i][j] = A[i][j] + B[i][j];
+        }
+    }
+}
+
+void multiplyMatrices(int A[10][10], int B[10][10], int result[10][10],
+                      int rowsA, int colsA, int colsB) {
+
+    for (int i = 0; i < rowsA; i++) {
+        for (int j = 0; j < colsB; j++) {
+            result[i][j] = 0;
+
+            for (int k = 0; k < colsA; k++) {
+                result[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+}
+
+int main() {
+    int matrix[10][10];
+    int rows, cols;
+
+    cout << "Enter number of rows: ";
+    cin >> rows;
+
+    cout << "Enter number of columns: ";
+    cin >> cols;
+
+    cout << "Enter matrix elements:" << endl;
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << "Enter element [" << i << "][" << j << "]: ";
+            cin >> matrix[i][j];
+        }
+    }
+
+    cout << "\nOriginal Matrix:" << endl;
+    displayMatrix(matrix, rows, cols);
+
+    transposeMatrix(matrix, rows, cols);
+
+
+    // Matrix Addition
+    int A[10][10], B[10][10], sum[10][10];
+
+    cout << "\nEnter values for Matrix A:" << endl;
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cin >> A[i][j];
+        }
+    }
+
+    cout << "Enter values for Matrix B:" << endl;
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cin >> B[i][j];
+        }
+    }
+
+    addMatrices(A, B, sum, rows, cols);
+
+    cout << "\nMatrix Addition Result:" << endl;
+    displayMatrix(sum, rows, cols);
+
+
+    // Matrix Multiplication
+    int multiplyResult[10][10];
+    int colsB;
+
+    cout << "\nEnter columns for Matrix B multiplication: ";
+    cin >> colsB;
+
+    cout << "Enter Matrix A for multiplication:" << endl;
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cin >> A[i][j];
+        }
+    }
+
+    cout << "Enter Matrix B for multiplication:" << endl;
+    for (int i = 0; i < cols; i++) {
+        for (int j = 0; j < colsB; j++) {
+            cin >> B[i][j];
+        }
+    }
+
+    multiplyMatrices(A, B, multiplyResult, rows, cols, colsB);
+
+    cout << "\nMatrix Multiplication Result:" << endl;
+    displayMatrix(multiplyResult, rows, colsB);
+
+    return 0;
+}
