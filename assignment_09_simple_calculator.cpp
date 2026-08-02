@@ -73,3 +73,100 @@
 #include <cmath>
 using namespace std;
 
+#include <iostream>
+#include <cmath> 
+
+using namespace std;
+
+void showMenu();
+void handleCalculation(int choice);
+
+int main() {
+    int choice = 0;
+
+    
+    while (choice != 7) {
+        showMenu();
+        cin >> choice;
+        cout << endl;
+
+        if (choice < 1 || choice > 7) {
+            cout << "Invalid selection. Please choose a number between 1 and 7." << endl << endl;
+            continue;
+        }
+
+    
+        if (choice == 7) {
+            cout << "Goodbye!" << endl;
+        } else {
+            handleCalculation(choice);
+        }
+    }
+
+    return 0;
+}
+
+void showMenu() {
+    cout << "============================" << endl;
+    cout << "     SIMPLE CALCULATOR" << endl;
+    cout << "============================" << endl;
+    cout << "1. Addition" << endl;
+    cout << "2. Subtraction" << endl;
+    cout << "3. Multiplication" << endl;
+    cout << "4. Division" << endl;
+    cout << "5. Modulus" << endl;
+    cout << "6. Exponentiation" << endl;
+    cout << "7. Quit" << endl;
+    cout << "Select an operation (1-7): ";
+}
+
+void handleCalculation(int choice) {
+    double num1, num2;
+
+    cout << "Enter first number : ";
+    cin >> num1;
+    cout << "Enter second number: ";
+    cin >> num2;
+
+    switch (choice) {
+        case 1: 
+            cout << "Result: " << num1 << " + " << num2 << " = " << (num1 + num2) << endl;
+            break;
+
+        case 2: 
+            cout << "Result: " << num1 << " - " << num2 << " = " << (num1 - num2) << endl;
+            break;
+
+        case 3: 
+            cout << "Result: " << num1 << " * " << num2 << " = " << (num1 * num2) << endl;
+            break;
+
+        case 4: 
+            if (num2 == 0) {
+                cout << "Error: Cannot divide by zero." << endl;
+            } else {
+                cout << "Result: " << num1 << " / " << num2 << " = " << (num1 / num2) << endl;
+            }
+            break;
+
+        case 5: 
+            if (num2 == 0) {
+                cout << "Error: Cannot divide by zero." << endl;
+            } else {
+    
+                int intNum1 = static_cast<int>(num1);
+                int intNum2 = static_cast<int>(num2);
+                cout << "Result: " << intNum1 << " % " << intNum2 << " = " << (intNum1 % intNum2) << endl;
+            }
+            break;
+
+        case 6: 
+            cout << "Result: " << num1 << " ^ " << num2 << " = " << pow(num1, num2) << endl;
+            break;
+
+        default:
+            cout << "An unexpected error occurred." << endl;
+            break;
+    }
+    cout << endl; 
+}
