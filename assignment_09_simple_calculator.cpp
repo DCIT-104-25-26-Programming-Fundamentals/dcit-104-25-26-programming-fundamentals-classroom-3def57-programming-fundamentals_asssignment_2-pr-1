@@ -73,3 +73,113 @@
 #include <cmath>
 using namespace std;
 
+
+double add(double a, double b);
+double subtract(double a, double b);
+double multiply(double a, double b);
+double divide(double a, double b);
+double getmodulus(double a, double b);
+double power(double base, double exp);
+void displayMenu();
+
+int main() {
+    int choice = 0;
+    double num1 = 0.0, num2 = 0.0;
+
+    cout << fixed << setprecision(2);
+
+    while (true) {
+        displayMenu();
+        cin >> choice;
+
+        if (cin.fail()) {
+            cin.clear();            
+            cin.ignore(1000, '\n'); 
+            cout << "\nInvalid input! Please enter a number between 1 and 7.\n";
+            continue;
+        }
+
+        if (choice == 7) {
+            cout << "\nGoodbye!\n";
+            break;
+        }
+
+        if (choice < 1 || choice > 7) {
+            cout << "\nInvalid choice. Please select a valid option (1-7).\n";
+            continue;
+        }
+
+        cout << "Enter first number : ";
+        cin >> num1;
+        cout << "Enter second number: ";
+        cin >> num2;
+
+        switch (choice) {
+            case 1:
+                cout << "Result: " << num1 << " + " << num2 << " = " << add(num1, num2) << "\n\n";
+                break;
+            case 2:
+                cout << "Result: " << num1 << " - " << num2 << " = " << subtract(num1, num2) << "\n\n";
+                break;
+            case 3:
+                cout << "Result: " << num1 << " * " << num2 << " = " << multiply(num1, num2) << "\n\n";
+                break;
+            case 4:
+                if (num2 == 0) {
+                    cout << "Error: Cannot divide by zero.\n\n";
+                } else {
+                    cout << "Result: " << num1 << " / " << num2 << " = " << divide(num1, num2) << "\n\n";
+                }
+                break;
+            case 5:
+                if (static_cast<long long>(num2) == 0) {
+                    cout << "Error: Cannot perform modulus by zero.\n\n";
+                } else {
+                    cout << "Result: " << num1 << " % " << num2 << " = " << getmodulus(num1, num2) << "\n\n";
+                }
+                break;
+            case 6:
+                cout << "Result: " << num1 << " ^ " << num2 << " = " << power(num1, num2) << "\n\n";
+                break;
+        }
+    }
+
+    return 0;
+}
+
+
+void displayMenu() {
+    cout << "       SIMPLE CALCULATOR    \n";
+    cout << "1. Addition\n";
+    cout << "2. Subtraction\n";
+    cout << "3. Multiplication\n";
+    cout << "4. Division\n";
+    cout << "5. Modulus\n";
+    cout << "6. Exponentiation\n";
+    cout << "7. Quit\n";
+    cout << "Select an operation (1-7): ";
+}
+
+double add(double a, double b) {
+    return a + b;
+}
+
+double subtract(double a, double b) {
+    return a - b;
+}
+
+double multiply(double a, double b) {
+    return a * b;
+}
+
+double divide(double a, double b) {
+    return a / b;
+}
+
+double getmodulus(double a, double b) {
+    return fmod(a, b);
+}
+
+double power(double base, double exp) {
+    return pow(base, exp);
+}

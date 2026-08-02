@@ -80,3 +80,111 @@
 #include <string>
 using namespace std;
 
+#include <limits>
+
+void displayMenu();
+void addTask(vector<string>& tasks);
+void viewTasks(const vector<string>& tasks);
+void deleteTask(vector<string>& tasks);
+
+int main() {
+    vector<string> tasks;
+    int choice = 0;
+
+    while (choice != 4) {
+        displayMenu();
+        
+        
+        if (!(cin >> choice)) {
+            cout << "\nInvalid input! Please enter a number between 1 and 4.\n\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        cout << "\n";
+
+        switch (choice) {
+            case 1:
+                addTask(tasks);
+                break;
+            case 2:
+                viewTasks(tasks);
+                break;
+            case 3:
+                deleteTask(tasks);
+                break;
+            case 4:
+                cout << "Goodbye!" << '\n';
+                break;
+            default:
+                cout << "Invalid choice! Please select an option between 1 and 4." << '\n' << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+
+void displayMenu() {
+    cout << "       TO-DO LIST MENU      \n";
+    cout << "1. Add task\n";
+    cout << "2. View tasks\n";
+    cout << "3. Delete task\n";
+    cout << "4. Quit\n";
+    cout << "Enter your choice (1-4): ";
+}
+
+void addTask(vector<string>& tasks) {
+    string newTasks;
+    cout << "Enter task: ";
+    
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin, newTasks);
+
+    if (newTasks.empty()) {
+        cout << "Task description cannot be empty." << '\n' << '\n';
+        return;
+    }
+
+    tasks.push_back(newTasks);
+    cout << "Task added: \"" << newTasks << "\"" << '\n' << '\n';
+}
+
+void viewTasks(const vector<string>& tasks) {
+    if (tasks.empty()) {
+        cout << "Your list is empty! No tasks to display.\n\n";
+    }
+
+    cout << "Your Tasks:\n";
+    for (size_t i = 0; i < tasks.size(); ++i) {
+        cout << i + 1 << ". " << tasks[i] << "\n";
+    }
+    cout << "\n";
+}
+
+void deleteTask(vector< string>& tasks) {
+    if (tasks.empty()) {
+        cout << "Your list is empty! No tasks available to delete.\n\n";
+    }
+
+    viewTasks(tasks);
+
+    int taskNumber;
+    cout << "Enter task number to delete: " << '\n';
+    
+    if (!(cin >> taskNumber)) {
+        cout << "Invalid input! Please enter a valid task number.\n\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (taskNumber < 1 || static_cast<size_t>(taskNumber) > tasks.size()) {
+        cout << "Error: Task number " << taskNumber << " does not exist.\n\n";
+    } else{
+        string removedTask = tasks[taskNumber - 1];
+        tasks.erase(tasks.begin() + (taskNumber - 1));
+        cout << "Task \"" << removedTask << "\" has been removed.\n\n";
+    }
+}

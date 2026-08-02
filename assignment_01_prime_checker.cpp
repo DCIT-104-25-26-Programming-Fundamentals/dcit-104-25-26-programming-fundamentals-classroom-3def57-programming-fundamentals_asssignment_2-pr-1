@@ -37,3 +37,27 @@
 #include <iostream>
 using namespace std;
 
+bool is_prime(int number){
+    if ( number < 2) return false; 
+    else
+        for (int i = 2; i * i <= number; i++)
+             if (number % i == 0) {
+                 return false; 
+        
+    }
+
+    return true;
+}
+
+int main(){
+    int number;
+    cout << "Enter a number:" << endl;
+    cin >> number;
+    if (is_prime(number)){
+        cout << ""<< number <<" is a prime number.";
+    }
+    else
+        cout << ""<< number <<" is NOT a prime number.";
+       
+    return 0;
+}
