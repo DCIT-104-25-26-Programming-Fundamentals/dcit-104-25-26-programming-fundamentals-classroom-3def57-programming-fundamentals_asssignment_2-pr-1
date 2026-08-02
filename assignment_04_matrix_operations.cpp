@@ -65,3 +65,144 @@
 #include <string>
 using namespace std;
 
+// Function to read a matrix from the user
+void readMatrix(int matrix[10][10], int rows, int cols)
+{
+    for (int i = 0; i < rows; ++i)
+    {
+        for (int j = 0; j < cols; ++j)
+        {
+            cout << "Enter element [" << i << "][" << j << "]: ";
+            cin >> matrix[i][j];
+        }
+    }
+}
+// Part A — Function to compute the transpose of a matrix
+void transposeMatrix(int matrix[10][10], int transposed[10][10], int rows, int cols)
+{
+    for (int i = 0; i < rows; ++i)
+    {
+        for (int j = 0; j < cols; ++j)
+        {
+            transposed[j][i] = matrix[i][j];
+        }
+    }
+}
+// Part B — Function to add two matrices
+void addMatrices(int matrixA[10][10], int matrixB[10][10], int result[10][10], int rows, int cols)
+{
+    for (int i = 0; i < rows; ++i)
+    {
+        for (int j = 0; j < cols; ++j)
+        {
+            result[i][j] = matrixA[i][j] + matrixB[i][j];
+        }
+    }
+}
+// Part C — Function to multiply two matrices
+void multiplyMatrices(int matrixA[10][10], int matrixB[10][10], int result[10][10], int rowsA, int colsA, int colsB)
+{
+    for (int i = 0; i < rowsA; ++i)
+    {
+        for (int j = 0; j < colsB; ++j)
+        {
+            result[i][j] = 0; // Initialize the result cell
+            for (int k = 0; k < colsA; ++k)
+            {
+                result[i][j] += matrixA[i][k] * matrixB[k][j];
+            }
+        }
+    }
+}
+
+  int main()
+{
+    int choice;
+
+    cout << "Matrix Operations\n";
+    cout << "1. Transpose Matrix\n";
+    cout << "2. Add Two Matrices\n";
+    cout << "3. Multiply Two Matrices\n";
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    if (choice == 1)
+    {
+        int rows, cols;
+        int matrix[10][10], transpose[10][10];
+
+        cout << "Enter number of rows: ";
+        cin >> rows;
+        cout << "Enter number of columns: ";
+        cin >> cols;
+
+        cout << "\nEnter the matrix:\n";
+        readMatrix(matrix, rows, cols);
+
+        transposeMatrix(matrix, transpose, rows, cols);
+
+        cout << "\nOriginal Matrix:\n";
+        displayMatrix(matrix, rows, cols);
+
+        cout << "\nTransposed Matrix:\n";
+        displayMatrix(transpose, cols, rows);
+    }
+    else if (choice == 2)
+    {
+        int rows, cols;
+        int A[10][10], B[10][10], sum[10][10];
+
+        cout << "Enter number of rows: ";
+        cin >> rows;
+        cout << "Enter number of columns: ";
+        cin >> cols;
+
+        cout << "\nEnter Matrix A:\n";
+        readMatrix(A, rows, cols);
+
+        cout << "\nEnter Matrix B:\n";
+        readMatrix(B, rows, cols);
+
+        addMatrices(A, B, sum, rows, cols);
+
+        cout << "\nSum of Matrices:\n";
+        displayMatrix(sum, rows, cols);
+    }
+    else if (choice == 3)
+    {
+        int rowsA, colsA, rowsB, colsB;
+        int A[10][10], B[10][10], product[10][10];
+
+        cout << "Enter rows of Matrix A: ";
+        cin >> rowsA;
+        cout << "Enter columns of Matrix A: ";
+        cin >> colsA;
+
+        cout << "Enter rows of Matrix B: ";
+        cin >> rowsB;
+        cout << "Enter columns of Matrix B: ";
+        cin >> colsB;
+
+        if (colsA != rowsB)
+        {
+            cout << "Matrix multiplication is not possible." << endl;
+            return 0;
+        }
+
+        cout << "\nEnter Matrix A:\n";
+        readMatrix(A, rowsA, colsA);
+
+        cout << "\nEnter Matrix B:\n";
+        readMatrix(B, rowsB, colsB);
+
+        multiplyMatrices(A, B, product, rowsA, colsA, colsB);
+
+        cout << "\nProduct Matrix:\n";
+        displayMatrix(product, rowsA, colsB);
+    }
+    else
+    {
+        cout << "Invalid choice." << endl;
+    }
+
+    return 0;

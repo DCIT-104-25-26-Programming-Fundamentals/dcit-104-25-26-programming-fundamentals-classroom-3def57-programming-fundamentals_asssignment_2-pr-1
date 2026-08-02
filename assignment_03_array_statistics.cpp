@@ -42,3 +42,80 @@
 #include <iostream>
 using namespace std;
 
+// Funtion to calculate the sum
+int calculateSum(int arr[], int size)
+{
+    int sum = 0;
+    for (int i = 0; i < size; ++i)
+    {
+        sum += arr[i];
+    }
+    return sum;
+}
+
+// Function to calculate the average
+double calculateAverage(int arr[], int size)
+{
+    int sum = calculateSum(arr, size);
+    return (double)sum / size;
+}
+
+// Function to find the maximum value
+int findMaximum(int arr[], int size)
+{
+    int max = arr[0];
+    for (int i = 1; i < size; ++i)
+    {
+        if (arr[i] > max)
+        {
+            max = arr[i];
+        }
+    }
+    return max;
+}
+// Function to find the minimum value
+int findMinimum(int arr[], int size)
+{
+    int min = arr[0];
+    for (int i = 1; i < size; ++i)
+    {
+        if (arr[i] < min)
+        {
+            min = arr[i];
+        }
+    }
+    return min;
+}
+int main()
+{
+    int N;
+    cout << "How many numbers? ";
+    cin >> N;
+
+    if (N <= 0)
+    {
+        cout << "Error: Number of elements must be a positive integer." << endl;
+        return 1; // Exit the program with an error code
+    }
+
+    int *numbers = new int[N]; // Dynamically allocate an array of size N
+
+    for (int i = 0; i < N; ++i)
+    {
+        cout << "Enter number " << (i + 1) << ": ";
+        cin >> numbers[i];
+    }
+
+    int sum = calculateSum(numbers, N);
+    double average = calculateAverage(numbers, N);
+    int max = findMaximum(numbers, N);
+    int min = findMinimum(numbers, N);
+
+    cout << "\nResults:" << endl;
+    cout << "Sum:     " << sum << endl;
+    cout << "Average: " << average << endl;
+    cout << "Maximum: " << max << endl;
+    cout << "Minimum: " << min << endl;
+
+    return 0;
+}
