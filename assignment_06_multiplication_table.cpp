@@ -57,3 +57,71 @@
 #include <iostream>
 using namespace std;
 
+
+
+#include <iomanip> 
+#include <string>
+
+void print_single_table(int number) {
+    if (number <= 0) {
+        cout << "Error: Please enter a positive integer." << '\n';
+    }
+
+    cout << "\nMultiplication Table for " << number << ":" << '\n';
+    
+    for (int i = 1; i <= 12; i++) {
+        cout << setw(2) << number << "  x " 
+                  << setw(2) << i << "  =  " 
+                  << setw(2) << (number * i) << '\n';
+    }
+}
+
+void print_tables_up_to(int n) {
+    if (n <= 0) {
+        cout << "Error: Please enter a positive integer." << '\n';
+    }
+
+    for (int num = 1; num <= n; num++) {
+        cout << "\nMultiplication Table for " << num << ":\n";
+        
+        for (int i = 1; i <= 12; i++) {
+            cout << setw(2) << num << "  x " 
+                      << setw(2) << i << "  =  " 
+                      << setw(2) << (num * i) << '\n';
+        }
+
+        if (num < n) {
+            cout << "---------------------------\n";
+        }
+    }
+}
+
+int main() {
+    cout << "      MULTIPLICATION TABLES PROGRAM      " << '\n';
+
+    int num;
+    cout << " Enter a number for a single table: ";
+    cin >> num;
+
+    if (cin.fail()) {
+        cout << "Error: Invalid input. Please enter a valid integer." << '\n';
+        return 1;
+    }
+
+    print_single_table(num);
+
+    cout << "\n=========================================\n\n";
+
+    int limit;
+    cout << " Enter a number N to generate tables from 1 to N: ";
+    cin >> limit;
+
+    if (cin.fail()) {
+        cout << "Error: Invalid input. Please enter a valid integer." << '\n';
+        return 1;
+    }
+
+    print_tables_up_to(limit);
+
+    return 0;
+}
