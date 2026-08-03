@@ -30,10 +30,36 @@
 // - The main() function must call isPrime() and print the result.
 //
 
-// =============================================================================
-// YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
-// =============================================================================
-
 #include <iostream>
 using namespace std;
 
+// Returns true if n is a prime number, false otherwise.
+bool isPrime(int n) {
+    if (n < 2) {
+        return false;
+    }
+
+    // Only need to check divisors up to the square root of n.
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+int main() {
+    int number;
+
+    cout << "Enter a number: ";
+    cin >> number;
+
+    if (isPrime(number)) {
+        cout << number << " is a prime number." << endl;
+    } else {
+        cout << number << " is NOT a prime number." << endl;
+    }
+
+    return 0;
+}
