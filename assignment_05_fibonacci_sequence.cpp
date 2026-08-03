@@ -17,23 +17,12 @@
 // - Ask the user how many terms (N) to display.
 // - Print the first N numbers of the Fibonacci sequence on one line.
 //
-// Example:
-//   How many terms? 7
-//   Fibonacci sequence: 0 1 1 2 3 5 8
-//
 // -----------------------------------------------------------------------------
 // PART B — Check if a Number Belongs to the Sequence
 // -----------------------------------------------------------------------------
 // - Ask the user to enter a number.
 // - Determine whether that number is a Fibonacci number.
 // - Print an appropriate message.
-//
-// Example:
-//   Enter a number to check: 13
-//   13 is a Fibonacci number.
-//
-//   Enter a number to check: 20
-//   20 is NOT a Fibonacci number.
 //
 // -----------------------------------------------------------------------------
 // REQUIREMENTS
@@ -43,11 +32,68 @@
 // - Each part must be implemented in its own function (see scaffold below).
 //
 
-//
-// =============================================================================
-// YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
-// =============================================================================
-
 #include <iostream>
 using namespace std;
 
+// PART A — Prints the first n terms of the Fibonacci sequence on one line.
+void printFibonacci(int n) {
+    long long a = 0, b = 1;
+
+    cout << "Fibonacci sequence: ";
+    for (int i = 0; i < n; i++) {
+        cout << a;
+        if (i != n - 1) {
+            cout << " ";
+        }
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+    cout << endl;
+}
+
+// PART B — Returns true if 'number' appears in the Fibonacci sequence.
+bool isFibonacci(long long number) {
+    if (number < 0) {
+        return false;
+    }
+
+    long long a = 0, b = 1;
+
+    while (a <= number) {
+        if (a == number) {
+            return true;
+        }
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+
+    return false;
+}
+
+int main() {
+    // ----- Part A -----
+    int n;
+    cout << "How many terms? ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Error: N must be a positive integer." << endl;
+    } else {
+        printFibonacci(n);
+    }
+
+    // ----- Part B -----
+    long long number;
+    cout << "\nEnter a number to check: ";
+    cin >> number;
+
+    if (isFibonacci(number)) {
+        cout << number << " is a Fibonacci number." << endl;
+    } else {
+        cout << number << " is NOT a Fibonacci number." << endl;
+    }
+
+    return 0;
+}
