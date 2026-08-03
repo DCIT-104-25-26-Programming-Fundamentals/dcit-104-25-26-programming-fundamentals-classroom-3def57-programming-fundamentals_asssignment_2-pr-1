@@ -73,3 +73,108 @@
 #include <cmath>
 using namespace std;
 
+double addition(double a, double b) {
+    return a + b;
+}
+
+double subtraction(double a, double b) {
+    return a - b;
+}
+
+double multiplication(double a, double b) {
+    return a * b;
+}
+
+double division(double a, double b) {
+    return a / b;
+}
+
+int calculateModulus(int a, int b) {
+    return a % b;
+}
+
+double exponentiation(double a, double b) {
+    return pow(a, b);
+}
+
+int main() {
+    int choice;
+    double num1, num2;
+
+    do {
+        cout << "============================" << endl;
+        cout << "     SIMPLE CALCULATOR" << endl;
+        cout << "============================" << endl;
+        cout << "1. Addition" << endl;
+        cout << "2. Subtraction" << endl;
+        cout << "3. Multiplication" << endl;
+        cout << "4. Division" << endl;
+        cout << "5. Modulus" << endl;
+        cout << "6. Exponentiation" << endl;
+        cout << "7. Quit" << endl;
+        cout << "Select an operation (1-7): ";
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 6) {
+            cout << "Enter first number: ";
+            cin >> num1;
+
+            cout << "Enter second number: ";
+            cin >> num2;
+        }
+
+        cout << fixed << setprecision(2);
+
+        switch (choice) {
+            case 1:
+                cout << "Result: " << num1 << " + " << num2 << " = "
+                     << addition(num1, num2) << endl;
+                break;
+
+            case 2:
+                cout << "Result: " << num1 << " - " << num2 << " = "
+                     << subtraction(num1, num2) << endl;
+                break;
+
+            case 3:
+                cout << "Result: " << num1 << " * " << num2 << " = "
+                     << multiplication(num1, num2) << endl;
+                break;
+
+            case 4:
+                if (num2 == 0) {
+                    cout << "Error: Cannot divide by zero." << endl;
+                } else {
+                    cout << "Result: " << num1 << " / " << num2 << " = "
+                         << division(num1, num2) << endl;
+                }
+                break;
+
+            case 5:
+                if ((int)num2 == 0) {
+                    cout << "Error: Cannot perform modulus by zero." << endl;
+                } else {
+                    cout << "Result: " << (int)num1 << " % " << (int)num2 << " = "
+                         << calculateModulus((int)num1, (int)num2) << endl;
+                }
+                break;
+
+            case 6:
+                cout << "Result: " << num1 << " ^ " << num2 << " = "
+                     << exponentiation(num1, num2) << endl;
+                break;
+
+            case 7:
+                cout << "Goodbye!" << endl;
+                break;
+
+            default:
+                cout << "Invalid choice. Please select an option between 1 and 7." << endl;
+        }
+
+        cout << endl;
+
+    } while (choice != 7);
+
+    return 0;
+}
