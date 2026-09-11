@@ -37,3 +37,36 @@
 #include <iostream>
 using namespace std;
 
+// Function to check if a number is prime
+bool isPrime(int num) {
+    // Numbers less than 2 are not prime
+    if (num < 2) {
+        return false;
+    }
+    
+    // Check for divisors from 2 to num-1
+    for (int i = 2; i < num; i++) {
+        if (num % i == 0) {
+            return false; // Found a divisor, not prime
+        }
+    }
+    
+    return true; // No divisors found, number is prime
+}
+
+int main() {
+    int number;
+    
+    // Get input from user
+    cout << "Enter a number: ";
+    cin >> number;
+    
+    // Check if the number is prime and display result
+    if (isPrime(number)) {
+        cout << number << " is a prime number." << endl;
+    } else {
+        cout << number << " is NOT a prime number." << endl;
+    }
+    
+    return 0;
+}
